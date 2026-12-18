@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LoL Personal Analyzer — Post-Game Match &amp; Timeline Analytics</title>
+  <meta name="description" content="Free post-game League of Legends personal match history and timeline analytics desktop application using official Riot Games APIs, with an optional free local AI Assistant (BETA)." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1017;
+      --card: #171d29;
+      --card-alt: #1d2536;
+      --line: #2a3447;
+      --text: #eef2fa;
+      --muted: #9aa8bd;
+      --accent: #a897ff;
+      --green: #5ad9b3;
+      --amber: #f0d69b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% -10%, #24213a 0%, var(--bg) 52%);
+      color: var(--text);
+      font: 15px/1.65 "Segoe UI", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: 0.4px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(150deg, #7764e4, #443da0);
+      border: 1px solid #ab9bff;
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 20px; color: #ece8ff; letter-spacing: -2px;
+    }
+    nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+    .lang-btn {
+      background: var(--card-alt); color: var(--text);
+      border: 1px solid #3c4860; border-radius: 8px;
+      padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .hero {
+      margin: 34px 0 28px;
+      padding: 32px 28px;
+      background: linear-gradient(125deg, #1d2436, #161b29 68%);
+      border: 1px solid #343d54;
+      border-radius: 16px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      border: 1px solid #3c4860; background: #20293a; color: #dce4f4;
+    }
+    .badge.green { border-color: rgba(90,217,179,.45); background: rgba(90,217,179,.12); color: var(--green); }
+    .badge.accent { border-color: rgba(168,151,255,.45); background: rgba(168,151,255,.14); color: #d8ceff; }
+    .badge.amber { border-color: rgba(240,214,155,.45); background: rgba(240,214,155,.12); color: var(--amber); }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; letter-spacing: -0.5px; }
+    .lead { margin: 0 0 18px; color: #cdd6e6; font-size: 16px; max-width: 760px; }
+    .status-box {
+      padding: 12px 15px; border-radius: 10px;
+      background: rgba(168,151,255,.10); border: 1px solid rgba(168,151,255,.35);
+      font-size: 13.5px; color: #e1d9ff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 16px; color: #f1f4fb; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .section-title { margin: 34px 0 12px; font-size: 20px; }
+    .compliance {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 20px 22px;
+    }
+    .compliance ul { margin: 8px 0 0; padding-left: 20px; color: #cfd8e8; }
+    .compliance li { margin: 6px 0; }
+    footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .disclaimer {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #121722;
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #a9b6cb;
+    }
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: block; }
+    html[lang="ko"] [data-lang="ko"] { display: block; }
+    html[lang="en"] span[data-lang="en"], html[lang="ko"] span[data-lang="ko"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">L/</div>
+        <span>LoL Personal Analyzer</span>
+      </div>
+      <nav>
+        <a href="index.html"><span data-lang="en">Overview</span><span data-lang="ko">소개</span></a>
+        <a href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="ko">개인정보처리방침</span></a>
+        <a href="terms.html"><span data-lang="en">Terms of Service</span><span data-lang="ko">이용약관</span></a>
+        <a href="https://github.com/ktk0199/ktk0199.github.io/issues" target="_blank" rel="noopener noreferrer"><span data-lang="en">Contact</span><span data-lang="ko">문의</span></a>
+        <button class="lang-btn" id="langToggle" type="button">한국어</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badges">
+        <span class="badge green"><span data-lang="en">Free Desktop App (Windows)</span><span data-lang="ko">무료 Windows 데스크톱 앱</span></span>
+        <span class="badge accent"><span data-lang="en">Post-Game Analytics Only</span><span data-lang="ko">경기 종료 후 분석 전용</span></span>
+        <span class="badge amber"><span data-lang="en">Official Riot APIs Only</span><span data-lang="ko">Riot 공식 API 전용</span></span>
+      </div>
+
+      <div data-lang="en">
+        <h1>Personal Post-Game Match &amp; Timeline Analytics for League of Legends</h1>
+        <p class="lead">
+          LoL Personal Analyzer is a free Windows desktop application that helps players review their own completed matches using official Riot Games APIs and Data Dragon—with local storage, deep same-role timeline comparisons, 21 UI languages, and an optional free local AI Assistant (BETA).
+        </p>
+        <div class="status-box">
+          <strong>Release Status:</strong> Pre-release candidate finalized (<code>v0.23.0</code>). Public match-collection relay service is pending Riot Games Production API approval. No end-user Riot API key is required in the public release.
+        </div>
+      </div>
+
+      <div data-lang="ko">
+        <h1>리그 오브 레전드 경기 종료 후 개인 전적 · 타임라인 분석</h1>
+        <p class="lead">
+          LoL Personal Analyzer는 Riot Games 공식 API와 공식 게임 데이터(Data Dragon)만을 활용해 본인의 종료된 경기를 심층 분석하는 무료 Windows 데스크톱 프로그램입니다. 21개 UI 언어, 포지션별 타임라인 비교, 그리고 선택형 무료 로컬 AI 어시스턴트 (BETA)를 제공합니다.
+        </p>
+        <div class="status-box">
+          <strong>출시 상태:</strong> Windows 공개 배포 후보 완성(<code>v0.23.0</code>). 공개 전적 수집 중계 서버는 Riot Games Production API 심사 승인 후 연결되며, 공개판 사용자는 개인 Riot API Key를 입력할 필요가 없습니다.
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title"><span data-lang="en">Key Features</span><span data-lang="ko">주요 기능</span></h2>
+    <div class="grid">
+      <div class="card">
+        <h2><span data-lang="en">1. Match History &amp; Deep Timeline Review</span><span data-lang="ko">1. 전적 기록 및 심층 타임라인 분석</span></h2>
+        <p data-lang="en">Review completed matches with synchronized timeline charts, 1-minute map snapshots, same-role gold/CS/XP comparisons, death distribution, and conditional case search.</p>
+        <p data-lang="ko">동기화된 성장 그래프, 1분 단위 맵 좌표 표본, 상대 동일 포지션 골드·CS·경험치 비교, 사망 분포, 조건별 경기 검색으로 종료된 경기를 체계적으로 복기합니다.</p>
+      </div>
+      <div class="card">
+        <h2><span data-lang="en">2. Champion &amp; Personal Growth Tracking</span><span data-lang="ko">2. 챔피언 분석 및 개인 성장 추적</span></h2>
+        <p data-lang="en">Compare your own recent and previous match blocks by role, explore official Data Dragon champion details, and inspect personal champion fit strictly from your saved matches.</p>
+        <p data-lang="ko">같은 계정·포지션의 이전 경기와 최근 경기를 구간별로 비교하고, 공식 Data Dragon 챔피언 정보와 개인 기록 기반 챔피언 적합성을 확인합니다.</p>
+      </div>
+      <div class="card">
+        <h2><span data-lang="en">3. Optional Free Local AI Assistant (BETA)</span><span data-lang="ko">3. 선택형 무료 로컬 AI 어시스턴트 (BETA)</span></h2>
+        <p data-lang="en">Runs 100% locally on the user's PC with one-click installation to summarize saved match statistics and official patch notes. Core analytics work completely without installing AI.</p>
+        <p data-lang="ko">사용자 PC에서 100% 로컬로 실행되는 선택형 무료 AI로 저장 경기 통계와 공식 패치 노트를 요약합니다. AI를 설치하지 않아도 모든 기본 분석이 정상 작동합니다.</p>
+      </div>
+      <div class="card">
+        <h2><span data-lang="en">4. Global Localization &amp; Local Privacy</span><span data-lang="ko">4. 글로벌 21개 언어 및 로컬 데이터 보호</span></h2>
+        <p data-lang="en">Supports 21 UI languages (including Arabic RTL) and 28 official game-data languages independently. Saved match records stay in a local SQLite database on your PC.</p>
+        <p data-lang="ko">UI 언어(21개, 아랍어 RTL 포함)와 공식 게임 데이터 언어(28개)를 독립 지원하며, 모든 저장 전적과 설정은 사용자 PC 로컬 DB에만 안전하게 보관됩니다.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span data-lang="en">Riot Games Policy &amp; Fair Play Compliance</span><span data-lang="ko">Riot Games 정책 및 공정 플레이 준수</span></h2>
+    <div class="compliance">
+      <ul data-lang="en">
+        <li><strong>No In-Game Overlay or Live Assistance:</strong> Strictly post-game review only. Never displays overlays, timers, enemy cooldowns, or real-time gameplay guidance.</li>
+        <li><strong>No Game Process Tampering:</strong> Never reads or modifies League of Legends memory, client files, or Vanguard. Heavy local tasks and AI automatically pause whenever League of Legends is running.</li>
+        <li><strong>Official APIs Only:</strong> Uses only authorized Riot Games API endpoints and official Data Dragon / patch notes. No scraping of third-party websites or unofficial endpoints.</li>
+        <li><strong>Secure Relay Architecture:</strong> Production API keys are stored strictly on the backend relay server—never embedded in the Windows client and never requested from public users.</li>
+      </ul>
+      <ul data-lang="ko">
+        <li><strong>인게임 오버레이 및 실시간 개입 없음:</strong> 경기 종료 후 분석 전용이며, 게임 중 오버레이·타이머·실시간 플레이 개입 기능을 일체 제공하지 않습니다.</li>
+        <li><strong>게임 프로세스 비접근 및 보호:</strong> 리그 오브 레전드 메모리나 파일, Vanguard에 접근하지 않으며, 게임 실행이 감지되면 AI 및 무거운 작업이 자동 차단됩니다.</li>
+        <li><strong>공식 API 및 공식 자료만 사용:</strong> 허용된 Riot 공식 API, Data Dragon, 공식 패치 노트만 사용하며 타 전적 사이트 스크래핑이나 비공식 API를 사용하지 않습니다.</li>
+        <li><strong>안전한 서버 중계 구조:</strong> 공개판 클라이언트에는 Riot API Key가 포함되지 않으며, 승인된 Production Key는 중계 서버에서만 안전하게 관리됩니다.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <div>
+        &copy; 2026 LoL Personal Analyzer &middot;
+        <a href="privacy.html"><span data-lang="en">Privacy Policy</span><span data-lang="ko">개인정보처리방침</span></a> &middot;
+        <a href="terms.html"><span data-lang="en">Terms of Service</span><span data-lang="ko">이용약관</span></a> &middot;
+        <a href="https://github.com/ktk0199/ktk0199.github.io/issues" target="_blank" rel="noopener noreferrer"><span data-lang="en">Support / Contact</span><span data-lang="ko">지원 및 문의</span></a>
+      </div>
+      <div class="disclaimer">
+        LoL Personal Analyzer isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+        <br /><br />
+        <span data-lang="ko">LoL Personal Analyzer는 Riot Games의 공식 승인을 받은 제품이 아니며, Riot Games 또는 Riot Games 자산의 제작·관리에 공식적으로 관여하는 관계자의 견해를 대변하지 않습니다. Riot Games 및 모든 관련 자산은 Riot Games, Inc.의 상표 또는 등록상표입니다.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('langToggle');
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        btn.textContent = lang === 'ko' ? 'English' : '한국어';
+        try { localStorage.setItem('lpa_site_lang', lang); } catch (_) {}
+      }
+      let initial = 'en';
+      try {
+        const saved = localStorage.getItem('lpa_site_lang');
+        if (saved === 'ko' || saved === 'en') initial = saved;
+        else if ((navigator.language || '').toLowerCase().startsWith('ko')) initial = 'ko';
+      } catch (_) {}
+      setLang(initial);
+      btn.addEventListener('click', () => setLang(document.documentElement.lang === 'ko' ? 'en' : 'ko'));
+    })();
+  </script>
+</body>
+</html>

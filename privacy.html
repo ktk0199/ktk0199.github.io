@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — LoL Personal Analyzer</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0d1017; --card: #171d29; --line: #2a3447; --text: #eef2fa; --muted: #9aa8bd; --accent: #a897ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 "Segoe UI", "Malgun Gothic", -apple-system, sans-serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .lang-btn { background: #1d2536; color: var(--text); border: 1px solid #3c4860; border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; margin-top: 22px; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    h2 { margin: 24px 0 8px; font-size: 17px; color: #d8ceff; }
+    p, li { color: #cfd8e8; }
+    .muted { color: var(--muted); font-size: 13px; }
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: block; }
+    html[lang="ko"] [data-lang="ko"] { display: block; }
+    html[lang="en"] span[data-lang="en"], html[lang="ko"] span[data-lang="ko"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="index.html">&larr; LoL Personal Analyzer</a>
+      <button class="lang-btn" id="langToggle" type="button">한국어</button>
+    </header>
+
+    <div class="card" data-lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="muted">Last updated: December 2026</p>
+
+      <h2>1. Local-First Data Storage</h2>
+      <p>LoL Personal Analyzer stores your searched Riot IDs, saved match history, timeline statistics, preferences, and optional local AI model files locally on your Windows PC (inside your user AppData directory).</p>
+
+      <h2>2. Data Requested from Riot Games APIs</h2>
+      <p>When you search a player or refresh match history, the application queries official Riot Games API endpoints (via the official relay server in the public release) to retrieve publicly available account identifiers (Riot ID, PUUID), ranked tier status, match summaries, and match timelines.</p>
+
+      <h2>3. Optional Local AI Assistant (BETA)</h2>
+      <p>The optional AI Assistant runs 100% locally on your own computer. Your personal match records and questions are not sent to external AI providers, paid LLM APIs, or advertising platforms.</p>
+
+      <h2>4. No Tracking, Ads, or Data Selling</h2>
+      <p>LoL Personal Analyzer contains no third-party advertising SDKs, no behavioral analytics trackers, and does not sell or share user data. Public relay server logs (when enabled) are strictly limited to operational rate-limiting, abuse prevention, and error diagnostics without storing personal match databases.</p>
+
+      <h2>5. Your Control Over Local Data</h2>
+      <p>You can clear individual account match history, clear search history, remove the optional local AI model, or perform a complete factory reset directly inside the application's Settings menu at any time.</p>
+
+      <h2>6. Contact</h2>
+      <p>For privacy questions or support requests, please open an issue at <a href="https://github.com/ktk0199/ktk0199.github.io/issues" target="_blank" rel="noopener noreferrer">github.com/ktk0199/ktk0199.github.io/issues</a>.</p>
+    </div>
+
+    <div class="card" data-lang="ko">
+      <h1>개인정보처리방침</h1>
+      <p class="muted">최종 업데이트: 2026년 12월</p>
+
+      <h2>1. 로컬 우선 데이터 저장</h2>
+      <p>LoL Personal Analyzer는 사용자가 검색한 Riot ID, 저장된 경기 기록, 타임라인 통계, 프로그램 설정 및 선택 설치한 로컬 AI 모델 파일을 사용자의 Windows PC 내부(AppData 폴더)에만 저장합니다.</p>
+
+      <h2>2. Riot Games 공식 API 조회 데이터</h2>
+      <p>사용자가 전적 검색 또는 갱신을 요청할 때, 프로그램은 Riot Games 공식 API(공개판에서는 공식 중계 서버 경유)를 통해 공개된 계정 식별 정보(Riot ID, PUUID), 랭크 티어, 경기 결과 및 타임라인 데이터를 조회합니다.</p>
+
+      <h2>3. 선택형 로컬 AI 어시스턴트 (BETA)</h2>
+      <p>선택형 AI 어시스턴트는 사용자 PC에서 100% 로컬로 실행됩니다. 사용자의 개인 경기 기록이나 질문 내용은 외부 AI 서비스나 유료 API, 광고 플랫폼으로 전송되지 않습니다.</p>
+
+      <h2>4. 광고 · 추적 · 데이터 판매 없음</h2>
+      <p>본 프로그램은 광고 SDK나 사용자 행동 추적기를 포함하지 않으며, 사용자 데이터를 판매하거나 제3자에게 제공하지 않습니다. 공개 중계 서버 운영 시에도 요청 제한(Rate Limit)·남용 방지·장애 진단에 필요한 최소한의 운영 로그 외 개인 경기 DB를 별도 보관하지 않습니다.</p>
+
+      <h2>5. 사용자 데이터 삭제 및 초기화 권한</h2>
+      <p>사용자는 프로그램 내 설정 메뉴에서 언제든지 특정 계정 전적 초기화, 검색 기록 삭제, 로컬 AI 모델 제거 또는 전체 완전 초기화를 직접 수행할 수 있습니다.</p>
+
+      <h2>6. 문의처</h2>
+      <p>개인정보 및 서비스 관련 문의는 <a href="https://github.com/ktk0199/ktk0199.github.io/issues" target="_blank" rel="noopener noreferrer">github.com/ktk0199/ktk0199.github.io/issues</a>를 통해 접수할 수 있습니다.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('langToggle');
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        btn.textContent = lang === 'ko' ? 'English' : '한국어';
+        try { localStorage.setItem('lpa_site_lang', lang); } catch (_) {}
+      }
+      let initial = 'en';
+      try {
+        const saved = localStorage.getItem('lpa_site_lang');
+        if (saved === 'ko' || saved === 'en') initial = saved;
+        else if ((navigator.language || '').toLowerCase().startsWith('ko')) initial = 'ko';
+      } catch (_) {}
+      setLang(initial);
+      btn.addEventListener('click', () => setLang(document.documentElement.lang === 'ko' ? 'en' : 'ko'));
+    })();
+  </script>
+</body>
+</html>
